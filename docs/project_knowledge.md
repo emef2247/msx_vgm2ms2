@@ -2,7 +2,9 @@
 
 ## Project Knowledge & Design Principles
 
-This document records stable technical principles and durable domain knowledge for `emef2247/msx_vgm2mml`.
+This document is inherited from `emef2247/msx_vgm2mml` as the common source-analysis and musical-layer contract for `msx_vgm2ms2`.
+
+The primary new projection is MoonSound Music Studio MS2. MGSDRV, MML and cartridge-specific descriptions below document inherited routes; their limits do not constrain MS2 or NativePerformance. See `docs/ms2_projection.md` and `docs/migration/source_baselines.json`.
 
 It defines what information must be preserved, how source behavior should be interpreted, and where target-specific transformations belong.
 

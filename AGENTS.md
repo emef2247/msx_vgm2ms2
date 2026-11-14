@@ -1,9 +1,10 @@
-# AGENTS.md — msx_vgm2mml
+# AGENTS.md — msx_vgm2ms2
 
 ## What this repo is
 
 - Convert VGM sound-chip performances into inspectable, editable musical representations and target-specific outputs.
-- The primary MSX output is MGSDRV MML/MGS. Other output paths include score Blueprints, MIDI, reference VGM, and cartridge-specific VGM variants.
+- The primary output is MoonSound Music Studio MS2, projected directly from the inherited NativePerformance musical layer. The initial MS2 target supports OPLL melody, custom patches, and rhythm; other sources remain available in native analysis, Blueprint/MIDI and reference VGM.
+- Inherited MML/MGS and cartridge-VGM commands remain compatibility tools; do not route MS2 through them.
 - Source analysis includes PSG, YM2413/OPLL, SCC, and additional supported chips through native analysis and musical projection.
 - `vgm2mml.py` is the established register-oriented conversion path.
 - `vgm2mml_grid.py` is an OPLL-specific path that quantizes musical events to a step grid and supports user-defined OPLL patches and rhythm instruments.
@@ -15,7 +16,9 @@
 
 - Register-oriented converter: `python vgm2mml.py <input.vgm>`
 - OPLL grid converter: `python vgm2mml_grid.py <input.vgm>`
-- Main export workflow: `python scripts/export_mgs.py INPUT --outdir OUTPUT`
+- Main MS2 export workflow: `python scripts/export_ms2.py INPUT --outdir OUTPUT`
+- Single-file MS2 converter: `python vgm2ms2.py INPUT --outdir OUTPUT`
+- Inherited MGS export workflow: `python scripts/export_mgs.py INPUT --outdir OUTPUT`
 - Optional cartridge VGM variants: `python scripts/export_mgs.py INPUT --outdir OUTPUT --vgm-variants`
 - Automated checks: `python -m unittest discover -s tests/script -v`
 - For isolated conversion checks, specify `--outdir <directory>` outside source fixtures.
@@ -26,7 +29,10 @@
 
 - `vgm2mml.py`: established PSG / OPLL / SCC conversion entry point.
 - `vgm2mml_grid.py`: OPLL step-grid conversion entry point.
-- `scripts/export_mgs.py`: main export workflow and optional cartridge VGM variants.
+- `scripts/export_ms2.py`, `vgm2ms2.py`: MS2 export entry points.
+- `py/ms2_target.py`: source-native musical units to inspectable MS2 target events.
+- `py/ms2_binary.py`, `py/ms2_validate.py`: binary encoding and validation, with no source parsing or MML lowering.
+- `scripts/export_mgs.py`: inherited compatibility export workflow and optional cartridge VGM variants.
 - `py/vgm_reader.py`: VGM parsing / trace-side implementation.
 - `py/opll.py`, `py/opll_mml.py`: OPLL processing and MML generation.
 - `py/psg.py`, `py/scc.py`: PSG/SCC event analysis and Segment construction.
@@ -178,11 +184,11 @@ Do not assume that a target failure invalidates a retained native performance or
 
 - Field notes are maintained in a separate private repository.
 - Resolve this path relative to this project's repository root:
-  `../my-external-intelligence/msx_vgm2mml/field_notes/`
+  `../my-external-intelligence/msx_vgm2ms2/field_notes/`
 - Treat references to `field_notes/...` in project documents as references to that external directory. A local directory or symbolic link is not required.
 - Before changing established conversion behavior, search relevant notes for prior decisions, rejected approaches and known regressions.
 - Classify notes by meaning, not filename or chip name. Repository separation or note relocation does not revoke established shared principles.
-- If a relevant inherited decision is missing, also search `../my-external-intelligence/x68k_vgm2mml/field_notes/` and `../my-external-intelligence/mucom88_vgm2mml/field_notes/`. Evaluate each note's source/target scope; newer notes from another project do not automatically override this project's decisions.
+- If a relevant inherited decision is missing, also search `../my-external-intelligence/msx_vgm2mml/field_notes/`, `../my-external-intelligence/x68k_vgm2mml/field_notes/` and `../my-external-intelligence/mucom88_vgm2mml/field_notes/`. Evaluate each note's source/target scope; newer notes from another project do not automatically override this project's decisions.
 - Keep new notes in this project's external directory. Do not recreate local field notes or copy private notes into this public repository.
 - If external reading or writing is unavailable, report the limitation. Do not invent missing decisions. Continue independent work using public principles; identify ungrounded decisions or unsaved findings and their intended destination.
 - Keep stable principles required for public maintenance in `docs/project_knowledge.md` without copying private experimental details.
@@ -206,3 +212,11 @@ Consult relevant focused documentation and external field notes before changing 
 
 For substantial architectural decisions or changes to the project's direction, also consult `docs/collaboration_principles.md`.
 
+
+## MS2 target rules
+
+- Read `docs/ms2_projection.md` for the MS2-only quantization, event and resource contract.
+- Keep original integer 44100 Hz VGM samples through NativePerformance. An MS2 step or video interrupt tick is a target unit only.
+- Never silently truncate a song at the 255-pattern limit, drop events to fit a pattern stream, or replace a missing instrument library with an unrelated Organ voice.
+- Native analysis, Blueprint/MIDI and reference VGM do not depend on successful MS2 projection.
+- Preserve source gates; target note and rhythm approximations must have source-to-target diagnostics.

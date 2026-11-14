@@ -1,0 +1,23 @@
+{
+  "msx_base": {
+    "path": "/mnt/g/repository/emef2247/msx_vgm2mml-dev",
+    "commit": "95e6dbc2fc684236b6a4c67071fc0f5b2b506d96",
+    "branch": "claude/opll-variants"
+  },
+  "ms2_source": {
+    "path": "/mnt/i/wsl/repositories/emef2247/msx_vgm2ms2",
+    "commit": "83dae421b375dd55de716d5073ed097c98aff67b",
+    "working_writer_sha256": "ffcf20ee63fa6b61fe3b6b3b62e19f639147764dc1e105b503e3fa38def75ec4",
+    "staged_patch_sha256": "21f34b3cfdc2cbf42f63af39db20dc7805e14307d564c78304422785d2f953b8",
+    "staged_patch": "docs/migration/ms2_source_staged.patch",
+    "staged_patch_applied": false,
+    "ported_files": [
+      "py/ms2_writer.py (selected low-level functions/constants only)",
+      "py/ms2_validate.py",
+      "py/ms2_dump.py"
+    ],
+    "staged_patch_format": "git diff --cached --unified=0"
+  },
+  "private_assets_copied": false,
+  "github_remote_created": false
+}

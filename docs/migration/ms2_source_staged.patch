@@ -1,0 +1,12 @@
+diff --git a/py/ms2_writer.py b/py/ms2_writer.py
+index e3ed153..56dfbaf 100644
+--- a/py/ms2_writer.py
++++ b/py/ms2_writer.py
+@@ -317 +317,2 @@ def opll_vol_to_ms2_vol(
+-        comp = loudness_comp_db(ms2_note) if ms2_note is not None else 0
++        #comp = loudness_comp_db(ms2_note) if ms2_note is not None else 0
++        comp = ms2_note;
+@@ -330 +331,2 @@ def opll_vol_to_ms2_vol(
+-    tl = int(round(v * 4.0))
++    # tl = int(round(v * 4.0))
++    tl = v * 2
