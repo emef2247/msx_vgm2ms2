@@ -6,6 +6,13 @@ This document is inherited from `emef2247/msx_vgm2mml` as the common source-anal
 
 The primary new projection is MoonSound Music Studio MS2. MGSDRV, MML and cartridge-specific descriptions below document inherited routes; their limits do not constrain MS2 or NativePerformance. See `docs/ms2_projection.md` and `docs/migration/source_baselines.json`.
 
+The standalone PC C99 route initially implements native OPLL interpretation and
+the same MS2 target projection. Preserve stage-by-stage parity with Python:
+source gates/curves and ordering, projected events, then binary output. C must
+not launch Python or replace native timing with target steps. Blueprint and
+other-chip native analysis remain separate Python products until explicitly
+ported. See `docs/c_port.md` for the confirmed scope and validation limits.
+
 It defines what information must be preserved, how source behavior should be interpreted, and where target-specific transformations belong.
 
 It complements:

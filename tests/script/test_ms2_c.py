@@ -4,6 +4,7 @@ import csv
 import gzip
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import struct
@@ -47,11 +48,18 @@ def rows(path):
 class CPortTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        existing = os.environ.get('MS2_C_RUNNER')
         compiler = shutil.which('cc')
-        if compiler is None:
+        if compiler is None and not existing:
             raise unittest.SkipTest('C99 compiler unavailable; run the C tests in WSL')
         (ROOT / 'outputs').mkdir(exist_ok=True)
         cls.out = Path(tempfile.mkdtemp(prefix='ms2_c_differential_', dir=ROOT / 'outputs'))
+        cls.serial = 0
+        if existing:
+            cls.runner = Path(existing).resolve()
+            if not cls.runner.is_file():
+                raise RuntimeError('MS2_C_RUNNER does not name an existing executable')
+            return
         cls.runner = cls.out / 'fixture_runner'
         command = [compiler, '-std=c99', '-Wall', '-Wextra', '-Werror', '-O2',
                    '-DMS2_HAVE_ZLIB', '-I' + str(ROOT / 'c/include')]
@@ -63,6 +71,10 @@ class CPortTests(unittest.TestCase):
         if result.returncode:
             raise RuntimeError('C build failed: ' + result.stderr)
         cls.serial = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        print('Retained C/Python evidence:', cls.out)
 
     def compare(self, source, ticks=None, pal=False, library=None):
         type(self).serial += 1
@@ -176,7 +188,14 @@ class CPortTests(unittest.TestCase):
         self.compare(source, ticks='1')
         compressed = source.with_suffix('.vgz')
         compressed.write_bytes(gzip.compress(source.read_bytes()))
-        self.compare(compressed, ticks='1.5', pal=True)
+        if os.environ.get('MS2_C_NO_ZLIB') == '1':
+            self.compare(source, ticks='1.5', pal=True)
+            run = subprocess.run([str(self.runner), str(compressed), str(self.out / 'compressed.MS2'),
+                                  str(self.out), 'compressed'], capture_output=True)
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(b'zlib', run.stderr.lower())
+        else:
+            self.compare(compressed, ticks='1.5', pal=True)
 
     def test_base_library_order_and_discarded_invalid_tuning(self):
         instruments = binary.build_2op_instruments_chunk_data(

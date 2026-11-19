@@ -9,6 +9,8 @@
 - `vgm2mml.py` is the established register-oriented conversion path.
 - `vgm2mml_grid.py` is an OPLL-specific path that quantizes musical events to a step grid and supports user-defined OPLL patches and rhythm instruments.
 - Main language: Python 3.
+- The PC C99 port in `c/` independently implements the OPLL-to-MS2 route; Python
+  remains its differential reference. Do not silently route C through Python.
 - Primary working environment: WSL.
 - The goal is to preserve observable source evidence, derive useful musical information, and make important transformations inspectable. Producing compact or musically cleaner output is not sufficient by itself.
 
@@ -17,6 +19,10 @@
 - Register-oriented converter: `python vgm2mml.py <input.vgm>`
 - OPLL grid converter: `python vgm2mml_grid.py <input.vgm>`
 - Main MS2 export workflow: `python scripts/export_ms2.py INPUT --outdir OUTPUT`
+- C99 MS2 export: build with `cmake -S . -B build/c-release -DCMAKE_BUILD_TYPE=Release`,
+  `cmake --build build/c-release`, then `build/c-release/export_ms2 INPUT --outdir OUTPUT`.
+- C checks: `ctest --test-dir build/c-release --output-on-failure` and
+  `python3 -m unittest discover -s tests/script -p 'test_ms2_c*.py' -v` in WSL.
 - Single-file MS2 converter: `python vgm2ms2.py INPUT --outdir OUTPUT`
 - Inherited MGS export workflow: `python scripts/export_mgs.py INPUT --outdir OUTPUT`
 - Optional cartridge VGM variants: `python scripts/export_mgs.py INPUT --outdir OUTPUT --vgm-variants`
@@ -216,6 +222,8 @@ For substantial architectural decisions or changes to the project's direction, a
 ## MS2 target rules
 
 - Read `docs/ms2_projection.md` for the MS2-only quantization, event and resource contract.
+- Read `docs/c_port.md` before changing C source/native/target boundaries or publication.
+  Retain Python comparison at native gates/curves, target events and MS2 bytes.
 - Keep original integer 44100 Hz VGM samples through NativePerformance. An MS2 step or video interrupt tick is a target unit only.
 - Never silently truncate a song at the 255-pattern limit, drop events to fit a pattern stream, or replace a missing instrument library with an unrelated Organ voice.
 - Native analysis, Blueprint/MIDI and reference VGM do not depend on successful MS2 projection.

@@ -7,6 +7,27 @@ VGMの演奏を解析し、MoonSound Music Studio（MS²）で編集できる `.
 OPLLとOPL4では音源の仕組みが異なるため、音色・リズム・時間は近似になります。
 実機での再生確認は、これから行います。
 
+## PC向けC99版
+
+OPLLのVGM/VGZ入力からmusical layerを構築し、MS2を出力する経路をCへ移植しています。
+変換器のビルド・実行にPythonは不要です。VGZ入力にはzlibを使用します。
+
+```bash
+cmake -S . -B build/c-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/c-release
+ctest --test-dir build/c-release --output-on-failure
+build/c-release/export_ms2 INPUT --outdir OUTPUT
+```
+
+MS2は`tracks/<stem>.MS2`、C版の解析CSV・診断・所有権情報は`_diagnostics_c/`に出力します。
+フォルダ入力と`--outdir`を使った一括変換に対応します。その他の音源を含む入力は、
+`--force`で省略内容を報告したOPLL部分の変換ができます。編集済み・所有権のない出力は保護します。
+
+今回のC版はMS2変換が対象です。Blueprint・MIDI・参照VGM・他音源の解析は、
+以下のPython版で引き続き利用できます。[C版の構成・検証範囲](docs/c_port.md)を参照してください。
+
+## Python版の変換
+
 ```bash
 python scripts/export_ms2.py INPUT --outdir OUTPUT
 ```
@@ -56,6 +77,27 @@ MS2 is generated directly from that musical layer, without converting through MM
 The initial MS2 output supports **OPLL melody, custom instruments and five rhythm
 families**. Instruments, rhythm and timing are approximated for OPL4. Real-hardware
 playback has not yet been verified.
+
+## Standalone C99 converter for PCs
+
+The OPLL VGM/VGZ -> native musical layer -> MS2 route is ported to C99. Building
+and running the converter does not require Python. zlib enables VGZ input.
+
+```bash
+cmake -S . -B build/c-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/c-release
+ctest --test-dir build/c-release --output-on-failure
+build/c-release/export_ms2 INPUT --outdir OUTPUT
+```
+
+MS2 files go to `tracks/<stem>.MS2`; C-native/target diagnostics and ownership
+records go to `_diagnostics_c/`. Recursive batch conversion preserves relative
+folders. `--force` permits reported OPLL-only partial projection and replacement
+of owned, unchanged outputs; edited or unowned files remain protected.
+
+This first C milestone targets MS2 conversion. Blueprint, MIDI, reference VGM
+and other-chip native analysis remain available through the Python implementation.
+See [C architecture and validation](docs/c_port.md).
 
 ## Batch conversion
 

@@ -1,4 +1,65 @@
-# MS2 migration checkpoint — 2026-11-14
+# C99 MS2 checkpoint — 2026-11-19
+
+## Confirmed scope
+
+Owner requested a C port and confirmed PC standard C, with the first milestone
+limited to standalone VGM/VGZ -> native OPLL musical layer -> MS2. Work is in
+G:/repository/emef2247/msx_vgm2ms2-dev, branch codex/ms2-c-port, from 48bab9c.
+Python remains the differential reference and independent source/Blueprint route.
+The C executable does not embed or launch Python. No Git remote is configured.
+
+## Implemented and checked
+
+- Portable C99 native OPLL gates/unknown fields/curves, custom voices and five
+  rhythm families; exact source 44100-Hz uint64 times and ordered register evidence.
+- MS2 projection uses checked rational target timing/ties-to-even, full-song lane
+  allocation, explicit target losses and strict resource limits. Serialization is
+  separate and preserves terminal NOTE_OFF and bounded pattern-chunk splitting.
+- Recursive/default export, Python-style OUTPUT/sub/tracks/song.MS2 layout,
+  separate _diagnostics_c evidence and SHA-owned pending/final publication.
+  Source folders named tracks are not skipped without generated-output evidence.
+- Core checkpoint d89e053. CMake builds and three CTest groups pass with GCC/WSL
+  and MSVC19.34/Windows x64. Nineteen public OPLL inputs match Python native gates/
+  curves/writes, target events and complete MS2 bytes on both compilers.
+- Four C/Python differential methods pass. Final Windows CLI suite has seven
+  methods: six pass and the POSIX symlink test is explicitly skipped. Earlier WSL
+  CLI suite passed seven before the final folder-layout correction; do not claim
+  that earlier run verifies the final POSIX layout.
+- Positive VGZ checked with zlib in WSL; Windows build deliberately has no zlib
+  and tests explicit rejection plus raw-VGM target-option parity.
+- Existing Python target22/binary8 tests pass. C ratio arithmetic matched90000
+  full-width random Python exact-rational cases in worker testing.
+
+## Build and restart
+
+See README/docs/c_port.md. Windows binary: build/c-windows/Release/export_ms2.exe.
+MSVC test logs: build/c-windows-{build,tests,python-tests}.log. Final differential
+evidence: outputs/ms2_c_differential_hvmsiv1m. Earlier WSL evidence:
+outputs/ms2_c_differential_fjan2ihf. Generated artifacts remain outside Git.
+
+The full Debug ASan/UBSan SHA test stalled and later WSL launches returned
+Wsl/Service/ERROR_TIMEOUT. Release SHA vectors pass on both compilers; binary/
+projection isolated sanitizer tests pass, but whole-converter sanitizers are
+unresolved. CTest now has30-second bounds and separate test working directories.
+The exact cause is not established; do not rewrite SHA merely from this incident.
+Only owned Windows sanitizer launchers were stopped; no distro restart was done.
+Owner approval was requested before any Ubuntu-22.04 restart, because other work
+could be affected. Do not restart the distro without that answer.
+
+## Remaining limits
+
+This milestone excludes C Blueprint/MIDI/reference VGM and other-chip native
+analysis; use the preserved Python paths. Retaining omitted command locations
+is not those chips' musical analysis. MS2 editor/audio/hardware and private-corpus
+regression remain owner work. Windows reparse/non-ASCII/UNC behavior is not
+certified; UNC is explicitly rejected. Publication is single-writer, not locked.
+
+External notes belong in ../my-external-intelligence/msx_vgm2ms2/field_notes/;
+commit/push separately and preserve unrelated private-repository outputs.
+
+---
+
+# Historical MS2 migration checkpoint — 2026-11-14
 
 ## Owner request and scope
 
