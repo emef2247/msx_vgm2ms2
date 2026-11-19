@@ -18,7 +18,7 @@ The C executable does not embed or launch Python. No Git remote is configured.
 - Recursive/default export, Python-style OUTPUT/sub/tracks/song.MS2 layout,
   separate _diagnostics_c evidence and SHA-owned pending/final publication.
   Source folders named tracks are not skipped without generated-output evidence.
-- Core checkpoint d89e053. CMake builds and three CTest groups pass with GCC/WSL
+- Core checkpoint d89e053; CLI/integration checkpoint e092f79. CMake builds and three CTest groups pass with GCC/WSL
   and MSVC19.34/Windows x64. Nineteen public OPLL inputs match Python native gates/
   curves/writes, target events and complete MS2 bytes on both compilers.
 - Four C/Python differential methods pass. Final Windows CLI suite has seven
@@ -42,9 +42,12 @@ Wsl/Service/ERROR_TIMEOUT. Release SHA vectors pass on both compilers; binary/
 projection isolated sanitizer tests pass, but whole-converter sanitizers are
 unresolved. CTest now has30-second bounds and separate test working directories.
 The exact cause is not established; do not rewrite SHA merely from this incident.
-Only owned Windows sanitizer launchers were stopped; no distro restart was done.
-Owner approval was requested before any Ubuntu-22.04 restart, because other work
-could be affected. Do not restart the distro without that answer.
+Owner approved Ubuntu-22.04 restart. Owned sanitizer launchers/pending PID-specific
+kill clients were stopped; `wsl --terminate Ubuntu-22.04` returned success.
+Subsequent launch and shutdown requests remained unresponsive. Restart-Service
+WslService was denied by Windows service permissions. WSL recovery remains open;
+an administrator can restart that service. No repeated ASan run should follow
+recovery automatically. Windows final verification is complete independently.
 
 ## Remaining limits
 

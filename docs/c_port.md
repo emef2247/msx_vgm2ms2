@@ -94,3 +94,8 @@ full Debug ASan/UBSan run stalled in the SHA test and coincided with WSL service
 timeouts; its cause is unresolved. Release SHA known-answer vectors pass, as do
 the isolated binary/projection sanitizer checks. Do not interpret those subset
 results as a completed sanitizer check of the whole converter.
+
+The owner authorized Ubuntu-22.04 restart after the incident. Termination returned
+success, but subsequent WSL requests remained unresponsive; restarting WslService
+was denied by Windows service permissions. This environment issue remains open.
+Final C verification completed using native Windows/MSVC instead.
