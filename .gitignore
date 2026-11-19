@@ -227,3 +227,6 @@ field_notes/
 /.tools/huc6280-reference/
 /.tools/musical-vgm-reference/
 logs/
+
+# Local CMake/C99 builds
+/build/
